@@ -26,39 +26,39 @@ const SUITS = [
 
 const GAME = [
   // [term, in the game, in real AI (or '')]
-  ['Tokens', 'Points. You earn Tokens when your Systems Run a Task. The first player to 15 Tokens wins Quick Play.', 'Language models like chatbots read and write text in small chunks called **tokens** (a word or part of a word).'],
-  ['Data', 'What you spend to put cards into play. Each card in your Training Set gives you 1 Data every turn.', 'The information an AI learns from, such as text, images, or numbers.'],
-  ['Training Set', 'Your face-down pile of cards that gives you Data. It gets bigger as you train cards into it.', 'The collection of examples used to teach an AI model.'],
-  ['Train (a card)', 'Once per turn, put a Trainable card from your hand face-down into your Training Set.', '**Training** is how a model learns: it studies many examples and adjusts itself.'],
-  ['Trainable', 'A card with a **diamond around its Cost** can be trained. No diamond means it can\'t.', ''],
+  ['Tokens', 'Points. You earn Tokens when your Systems Score. The first player to 15 Tokens wins Quick Play.', 'Language models like chatbots read and write text in small chunks called **tokens** (a word or part of a word).'],
+  ['Data', 'What you spend to put cards into play. Each card in your Data pile gives you 1 Data every turn.', 'The information an AI learns from, such as text, images, or numbers.'],
+  ['Data pile', 'Your face-down pile of cards that gives you Data. It gets bigger each time you Add Data.', 'An AI learns from a **training set**: a big collection of examples, like thousands of labeled photos.'],
+  ['Add Data', 'Once per turn, put a card with a diamond around its Cost from your hand face-down into your Data pile.', 'Before an AI can do anything, people collect data for it. **Training** is how a model then learns from that data.'],
+  ['Diamond cost', 'A card with a **diamond around its Cost** can go in your Data pile. No diamond means it can\'t.', ''],
   ['Deploy', 'Put a card into play by paying its Cost in Data.', 'To **deploy** an AI system is to release it so people can actually use it.'],
   ['Deploy tax', 'Your first two Systems cost their printed Cost. Your 3rd costs +1 Data, your 4th +2, and so on.', ''],
-  ['System', 'A card for an AI program, model, or organization. Systems do the work: they Run Tasks and Audits.', 'An **AI system** is any program or product that uses AI to do a job.'],
+  ['System', 'A card for an AI program, model, or organization. Systems do the work: they Score and Audit.', 'An **AI system** is any program or product that uses AI to do a job.'],
   ['Tool', 'A card that stays in play and gives you an ability you can use again.', ''],
   ['Action', 'A card with a one-time effect. After you play it, it goes to your discard pile.', ''],
   ['Cost', 'The number in the top-left corner: how much Data it takes to deploy the card.', ''],
   ['Capability', 'How strong a System is in an Audit. It deals this many Flags.', 'What an AI system is able to do, and how well.'],
   ['Trust', 'How many Flags a System can take before it is Deprecated.', 'How much people can rely on an AI system to be accurate, fair, and safe.'],
-  ['Run a Task', 'Exert (turn sideways) one of your Systems to earn its Tokens.', ''],
-  ['Run an Audit', 'Exert one of your Systems to challenge an opponent\'s exerted System. Both deal Flags to each other.', 'An **AI audit** is a careful check of an AI system for problems like bias, errors, or safety risks.'],
+  ['Score', 'Turn one of your Systems sideways to earn its Tokens.', ''],
+  ['Audit', 'Turn one of your Systems sideways to challenge an opponent\'s sideways System. Both deal Flags to each other.', 'An **AI audit** is a careful check of an AI system for problems like bias, errors, or safety risks.'],
   ['Flag', 'Damage. When a System has as many Flags as its Trust, it is Deprecated.', 'To **flag** something is to mark it as a possible problem.'],
   ['Deprecated', 'Knocked out of the game and put in the discard pile.', 'Software that is **deprecated** is being retired: people are told to stop using it.'],
-  ['Exert / Ready', 'Exert means turn a card sideways to show it has been used. Ready means turn it back upright.', ''],
-  ['{E}', 'The exert symbol. On a Tool, "{E} —" means "exert this Tool to use this ability."', ''],
-  ['Reboot', 'The first step of your turn: ready all your exerted cards.', 'To **reboot** is to restart a computer.'],
+  ['Sideways / upright', 'Sideways means a card has been used this turn: to Score, to Audit, to pay Data, or for a Tool\'s ability. Everything turns back upright at Reboot.', ''],
+  ['Turn sideways:', 'On a Tool, the sideways-card icon and **Turn sideways:** mean "turn this card sideways to use this ability," once per turn.', ''],
+  ['Reboot', 'The first step of your turn: turn all your sideways cards upright.', 'To **reboot** is to restart a computer.'],
   ['Sync', 'The second step of your turn: handle anything that happens "at the start of your turn."', 'To **sync** is to bring devices or data up to date with each other.'],
-  ['Fetch', 'The third step of your turn: draw a card.', 'Computers **fetch** data when they go get it from memory or the internet.'],
+  ['Draw', 'The third step of your turn: take 1 card from your deck. The first player skips it on their very first turn.', ''],
   ['Opening hand', 'The cards you start with. The player going first draws 5; the player going second draws 6, to make up for going second.', ''],
   ['Mulligan', 'Before the game, you may shuffle your opening hand back into your deck and draw a new hand of the same size, one time.', ''],
   ['Data Type', 'A card\'s color group. Your deck uses 1 or 2 Data Types. Each one is one of the five big ideas of AI.', ''],
   ['Rarity', 'How hard a card is to get, shown by the letter in the small square on the type bar: **C** Common, **U** Uncommon, **R** Rare, **★** Chase.', ''],
   ['Chase card', 'The rarest kind of card. Your teacher decides how you can earn one.', ''],
-  ['Fast-Tracked', 'A keyword: this System can Run a Task or an Audit on the same turn it is deployed.', ''],
+  ['Fast-Tracked', 'A keyword: this System can Score or Audit on the same turn it is deployed.', ''],
   ['Highly Trusted', 'A keyword: this System can\'t be Audited by a System with lower Trust than its own.', ''],
   ['Adversarial', 'A keyword: when this System is Audited, it deals 1 extra Flag back to the System that Audited it.', 'In AI, **adversarial** means working against another system, like two networks competing in a GAN.'],
   ['Attention', 'A keyword on the Transformer card. The card explains what it does.', '**Attention** lets a model focus on the most important parts of its input. It is the key idea behind modern chatbots.'],
   ['Legacy', 'A floppy-disk icon (💾) on the type bar of an old-tech Tool. Five cards (Obsolete, Defunct, Discontinued, Outdated, Expired) can discard any Tool, and draw you a card if it was a Legacy Tool.', 'A **legacy** system is older technology that is still in use but no longer the newest way of doing things. The floppy disk is the classic example: it used to be how everyone saved files, and today it survives mostly as the "Save" icon.'],
-  ['Big Data', 'A keyword: **Big Data 2** means you may pay for the card by exerting one of your Systems that costs 2 or more, instead of paying Data.', '**Big data** means huge collections of data, too large to handle without powerful computers. A **dataset** is an organized collection of data, like thousands of labeled photos.'],
+  ['Big Data', 'A keyword: **Big Data 2** means you may pay for the card by turning one of your Systems that costs 2 or more sideways, instead of paying Data.', '**Big data** means huge collections of data, too large to handle without powerful computers. A **dataset** is an organized collection of data, like thousands of labeled photos.'],
   ['Out of fresh data', 'If you need a card from your deck and it\'s empty, shuffle your discard pile to make a new deck and lose 1 Token.', 'When AI models are trained again and again on recycled or AI-made data instead of new, real data, they slowly get worse. Researchers call this **model collapse**.'],
   ['Discuss', 'The question at the bottom of every card. Your teacher may pause the game so you can talk about it.', ''],
 ];
@@ -87,8 +87,8 @@ A vocabulary guide for teachers to use with students. It covers the words used t
 
 ## How to use this guide
 
-- **Before the first game:** go over the Game Terms. Students pick up the rules faster when they already know words like *Deploy*, *Exert*, and *Audit*.
-- **Point out the "In real AI" column.** Many game words are real AI vocabulary. *Tokens*, *Training Set*, *Audit*, *Deprecated*, and *Attention* all mean something in the real world, and the game borrows those meanings on purpose.
+- **Before the first game:** go over the Game Terms. Students pick up the rules faster when they already know words like *Deploy*, *Add Data*, *Score*, and *Audit*.
+- **Point out the "In real AI" column.** Many game words are real AI vocabulary. *Tokens*, *Data*, *Audit*, *Deprecated*, and *Attention* all mean something in the real world, and the game borrows those meanings on purpose.
 - **Word wall:** post the terms from the Data Types your class is playing with.
 - **Matching review:** read a definition aloud and have students find the card that matches it.
 - **Exit ticket:** have each student pick one card they played and explain its term in their own words.

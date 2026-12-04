@@ -7,7 +7,7 @@ const path = require('path');
 const { REPO } = require('./common');
 const src = fs.readFileSync(path.join(REPO, 'design/design-v1/print-sheet-source.html'), 'utf8');
 const slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const text = h => h.replace(/<[^>]+>/g, '').replace(/💾/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const text = h => h.replace(/<[^>]+>/g, '').replace(/💾/g, '').replace(/\{E\}\s*—\s*/g, 'Turn sideways: ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 // ---- extract each card element with a div-depth scan ----
 const cards = [];

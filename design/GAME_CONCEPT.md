@@ -45,8 +45,8 @@ A deck draws from 1-2 Data Types, same as Lorcana restricts a deck to 1-2 inks �
 
 ## Card types
 
-- **Systems** (≈ Characters): the AI concepts that do the work. Have Cost, Capability, Trust, and Tokens. Deployed face-up; can Run a Task or Run an Audit starting the turn *after* they're deployed (they need a turn to "finish training") unless they have the **Fast-Tracked** keyword.
-- **Tools** (≈ Items): stay in play once deployed (until an effect discards them — five Actions can, one per color: **Obsolete**, **Defunct**, **Discontinued**, **Outdated**, and **Expired**) and usable immediately. No combat stats — just an ability, often a repeatable one paid for by exerting the Tool itself. E.g., a Model Card tool, a Bias Audit tool.
+- **Systems** (≈ Characters): the AI concepts that do the work. Have Cost, Capability, Trust, and Tokens. Deployed face-up; can Score or Audit starting the turn *after* they're deployed (they need a turn to "finish training") unless they have the **Fast-Tracked** keyword.
+- **Tools** (≈ Items): stay in play once deployed (until an effect discards them — five Actions can, one per color: **Obsolete**, **Defunct**, **Discontinued**, **Outdated**, and **Expired**) and usable immediately. No combat stats — just an ability, often a repeatable one paid for by turning the Tool itself sideways. E.g., a Model Card tool, a Bias Audit tool.
 - **Actions**: a one-time effect, then discarded. Quick disruptive or helpful events — a regulation passing, a data breach, a viral deepfake.
 - *(Datasets were a fourth type until v0.12; see Round 17. The two Dataset cards are now Actions with the **Big Data** keyword.)*
 
@@ -54,7 +54,7 @@ A deck draws from 1-2 Data Types, same as Lorcana restricts a deck to 1-2 inks �
 
 - **Data Type band** (color + icon)
 - **Cost** (top-left flap, how much Data to deploy)
-- **Tokens** (top-right flap, mirrored — Systems only; shown as a pip count — one dot per Token scored on a Task — rather than a numeral, so it never reads as a second Cost). **Hard rule: no System's Tokens stat may exceed 4** — this is what makes the pip display work at all, and it's a permanent card-design constraint, not just true of the current pilot pool. Keep it in mind for every future card.
+- **Tokens** (top-right flap, mirrored — Systems only; shown as a pip count — one dot per Token earned each time it scores — rather than a numeral, so it never reads as a second Cost). **Hard rule: no System's Tokens stat may exceed 4** — this is what makes the pip display work at all, and it's a permanent card-design constraint, not just true of the current pilot pool. Keep it in mind for every future card.
 - **Name**, centered at the top between the two flaps, and **card type** (System / Tool / Action)
 - **Classification tags** (small category words referenced by some abilities, e.g. "Model," "Human Role," "Consequence")
 - **Rarity gem**: a small square at the left of the type bar with a letter in it: **C** (Common, outlined), **U** (Uncommon, lightly filled), **R** (Rare, solid white with a glow), **★** (Chase, rainbow). The letter makes rarity readable even on a home printer, where brightness alone was hard to tell apart. Rare and Chase cards are also full-art.
@@ -66,11 +66,11 @@ A deck draws from 1-2 Data Types, same as Lorcana restricts a deck to 1-2 inks �
 
 No source citation on the card — that lives only in the (future) teacher's guide, alongside the report table/page each card maps to.
 
-## The resource: your Training Set
+## The resource: your Data pile
 
-Once per turn, a player may take a card from their hand — only cards marked **Trainable** — and put it face-down into their own **Training Set** instead of playing it. Every card in the Training Set is worth 1 Data, regardless of what it was; once it's in there, its front no longer matters. To deploy a card from hand, exert (pay) that many cards from your Training Set. This is Lorcana's inkwell mechanic, reskinned: you're literally spending old data to train new systems.
+Once per turn, a player may take a card from their hand — only cards marked **Trainable** — and put it face-down into their own **Data pile** instead of playing it. Every card in the Data pile is worth 1 Data, regardless of what it was; once it's in there, its front no longer matters. To deploy a card from hand, turn that many cards in your Data pile sideways (that's how you pay). This is Lorcana's inkwell mechanic, reskinned: you're literally spending old data to train new systems.
 
-**The Trainable marker**: a diamond drawn directly around the Cost number itself — the same convention Lorcana uses (a hexagon around an inkable card's ink cost), just swapped for a diamond around ours. No diamond means the card can never be put into a Training Set, full stop. This needed no new space on the card; it just annotates the Cost flap that's already there.
+**The Trainable marker**: a diamond drawn directly around the Cost number itself — the same convention Lorcana uses (a hexagon around an inkable card's ink cost), just swapped for a diamond around ours. No diamond means the card can never be put into a Data pile, full stop. This needed no new space on the card; it just annotates the Cost flap that's already there.
 
 **Resolved for now, coarsely**: every card's ring is set by a blanket rarity rule — Common and Uncommon are Trainable, Rare and the Chase card are not. That's Lorcana's own convention at its simplest (inkable cards skew toward Commons/lower cost so a deck always has fuel; a deck's best Rares and its Chase card are held back, so playing a prized card competes with burning it for Data). A real pass would vary this card-by-card rather than a flat rarity cutoff — worth revisiting once the pilot has actually been played.
 
@@ -83,14 +83,14 @@ The player going first draws a **5-card opening hand**; the player going second 
 ## Turn structure
 
 **Beginning phase:**
-1. **Reboot** — untap (ready) all your exerted Systems/Tools *and* every exerted card in your Training Set. Like Lorcana's inkwell, Data is a reusable resource: your Training Set's total size is your Data ceiling each turn, not a one-time spend.
+1. **Reboot** — turn all your sideways Systems and Tools *and* every sideways card in your Data pile back upright. Like Lorcana's inkwell, Data is a reusable resource: your Data pile's total size is your Data ceiling each turn, not a one-time spend.
 2. **Sync** — resolve any start-of-turn effects.
-3. **Fetch** — draw a card (skip on the very first turn of the game).
+3. **Draw** — draw a card (skip on the very first turn of the game).
 
 **Main phase** — any of the following, any number of times, in any order:
-- Once per turn: train a card into your Training Set.
+- Once per turn: **Add Data**: put a Trainable card from your hand face-down into your Data pile.
 - Deploy a card (System, Tool, or Action) by paying its Data cost (or, for a **Big Data** card, by turning a big enough System sideways).
-- With a System that's been in play since your last Reboot: **Run a Task** or **Run an Audit** (see below).
+- With a System that's been in play since your last Reboot: **Score** or **Audit** (see below).
 - Activate a Tool's ability.
 
 ### Escalating deploy costs
@@ -103,13 +103,13 @@ Whenever you need a card from your deck (to draw, or for an effect like Training
 
 *AI connection:* an AI that runs out of new, real data and retrains on what it has already seen gets worse. When models learn mostly from recycled or AI-made data, researchers call the decline **model collapse**. The Token you lose is that cost.
 
-## Scoring: Run a Task
+## Scoring: Score
 
-Exert a System to gain Tokens equal to its Tokens stat. This is the primary way to score points — same role as Lorcana's "quest."
+Turn a System sideways to gain Tokens equal to its Tokens stat. This is the primary way to score points — same role as Lorcana's "quest."
 
-## Combat: Run an Audit
+## Combat: Audit
 
-Exert one of your Systems to Audit an opponent's **exerted** System (you can't Audit one that's still idle/offline — same restriction as Lorcana's "can't challenge a ready character"). Both Systems simultaneously apply Flags (damage) to each other equal to their Capability. Any System whose accumulated Flags reach or exceed its Trust is **Deprecated** — discarded, the AI-flavored word for "banished." Flags stay on a System until removed by an effect or until it's Deprecated.
+Turn one of your Systems sideways to Audit an opponent's **sideways** System (you can't Audit one that's still idle/offline — same restriction as Lorcana's "can't challenge a ready character"). Both Systems simultaneously apply Flags (damage) to each other equal to their Capability. Any System whose accumulated Flags reach or exceed its Trust is **Deprecated** — discarded, the AI-flavored word for "banished." Flags stay on a System until removed by an effect or until it's Deprecated.
 
 This is a straightforward damage exchange, not a stat-total comparison — a low-Capability, high-Trust card (like an Ethics-suit Tool-adjacent System) survives Audits it has no business winning on paper, simply because it's hard to knock out, while a high-Capability, low-Trust card (like a flashy Machine Learning System) trades hard but folds if Audited back.
 
@@ -117,15 +117,15 @@ This is a straightforward damage exchange, not a stat-total comparison — a low
 
 First player to reach a target Token count wins. Suggested target for the pilot's smaller deck size: **15 Tokens** (Lorcana uses 20 lore, but that assumes 60-card decks with more turns to build up to it — 15 keeps a classroom match inside a reasonable period).
 
-**Component note:** a player's running Token total is tracked externally, the same way Lorcana ships a lore tracker — it is never printed on a card. Each card only ever shows its own per-Task value (capped at 4, shown as pips), not anyone's cumulative score. Resolved as **bring-your-own-tracker**: a student can use a D20 (or any other counter they have) to track their own running total 0-15+, and the teacher will also have trackers on hand for students without one. This note belongs in the future Teacher's Guide (see the classroom distribution note above for the same pattern) — not something the card set itself needs to solve.
+**Component note:** a player's running Token total is tracked externally, the same way Lorcana ships a lore tracker — it is never printed on a card. Each card only ever shows its own per-score value (capped at 4, shown as pips), not anyone's cumulative score. Resolved as **bring-your-own-tracker**: a student can use a D20 (or any other counter they have) to track their own running total 0-15+, and the teacher will also have trackers on hand for students without one. This note belongs in the future Teacher's Guide (see the classroom distribution note above for the same pattern) — not something the card set itself needs to solve.
 
 ## Keyword abilities (starter set — more will emerge as we design more cards)
 
-- **Fast-Tracked** — this System can Run a Task or Run an Audit the same turn it's deployed. (Machine Learning flavor: an agent that acts autonomously from the start.)
+- **Fast-Tracked** — this System can Score or Audit the same turn it's deployed. (Machine Learning flavor: an agent that acts autonomously from the start.)
 - **Adversarial** — whenever this System is Audited, it deals 1 Flag back to the Auditing System, on top of the normal damage exchange. (Machine Learning flavor: a GAN is trained by fighting back.)
 - **Highly Trusted** — this System can't be Audited by a System with lower Trust than its own. (Renamed from "Audited" so the keyword isn't confused with the Run an Audit action. It's a keyword, not the same as having a Trust stat — every System has Trust, but only cards that say "Highly Trusted" get this rule.) (Ethical AI Design flavor: a well-vetted system is hard to challenge unfairly.)
 - **💾 Legacy** — marks an old-tech Tool with a floppy-disk icon in its type line. It does nothing by itself; the five Tool-removal Actions (Obsolete, Defunct, Discontinued, Outdated, Expired: "Discard target Tool") draw their player a card when they discard a Legacy Tool. Legacy Tools so far: Feature Vector, CPU, RAM. (Flavor: technology goes out of date fast, and old tech is the first thing replaced.)
-- **Big Data N** — you may pay for this card by turning one of your Systems with Cost N or more sideways, instead of paying its Data cost. The System must be ready to act, the same as for Run a Task (in play since your last Reboot, or Fast-Tracked), and only one System pays. Turning it sideways means it can't Task this turn and can be Audited. Training Data is Big Data 2, ImageNet Big Data 3. (Machine Learning flavor: only a big enough model can take in a huge dataset without extra cost.)
+- **Big Data N** — you may pay for this card by turning one of your Systems with Cost N or more sideways, instead of paying its Data cost. The System must be ready to act, the same as for Score (in play since your last Reboot, or Fast-Tracked), and only one System pays. Turning it sideways means it can't Score this turn and can be Audited. Training Data is Big Data 2, ImageNet Big Data 3. (Machine Learning flavor: only a big enough model can take in a huge dataset without extra cost.)
 - **Transparent** — when this System would be Deprecated, its controller may first look at the top card of their deck and draw it if it's a Tool. (Societal Impacts flavor: openness about failure still has value.)
 
 ## Rarity & trading
@@ -165,13 +165,13 @@ Revisit these numbers once the full card pool (multiple grade bands, both Common
    - **Groups of 3-4:** play as 2 pairs, each pair sharing one deck and deciding its moves together. The numbers were tuned for 2 players; larger teams made the game an "always Audit" puzzle with no real dilemma.
 
    **Each round**
-   1. **Players' phase.** Each player takes a normal turn: Reboot, Fetch, train, deploy, Run a Task, Run an Audit. Players go first; the AI doesn't flip anything until the players have had a turn. Changes from a normal turn:
-      - **You can Audit any AI System at any time**, because AI Systems always count as exerted. Damage works as usual: the AI System hits back with its Capability. A Deprecated AI System stops drifting.
-      - **Your own Systems drift too.** If a player's System with **Capability higher than its Trust** (Viral App, Fast-Moving Lab, Predictor, Recommender...) Runs a Task, the meter goes up 1. Taking shortcuts with powerful tools costs the whole team.
+   1. **Players' phase.** Each player takes a normal turn: Reboot, Draw, Add Data, deploy, Score, Audit. Players go first; the AI doesn't flip anything until the players have had a turn. Changes from a normal turn:
+      - **You can Audit any AI System at any time**, because AI Systems always count as sideways. Damage works as usual: the AI System hits back with its Capability. A Deprecated AI System stops drifting.
+      - **Your own Systems drift too.** If a player's System with **Capability higher than its Trust** (Viral App, Fast-Moving Lab, Predictor, Recommender...) scores, the meter goes up 1. Taking shortcuts with powerful tools costs the whole team.
       - **Cards that targeted an opponent now target the AI:**
         - Manual Override, Compliance Review, Ambiguous Input: one AI System doesn't drift in the next AI phase.
         - Mandatory Recall: no AI System drifts in the next AI phase.
-        - Human-in-the-Loop: exert to lower the meter by 2.
+        - Human-in-the-Loop: turn sideways to lower the meter by 2.
         - Model Card: once per round, lower the meter by 1.
    2. **AI phase.** Flip the top card of the Launch pile.
       - **If it's a System**, it joins the AI zone and stays. Then **every AI System with Capability higher than its Trust drifts: +1 on the meter.** Aligned AI Systems (Sensor, Neuron, Supervised Learning, Embedding, Fine-Tuning, AI in Daily Life, Digital Divide, Data Center) never drift. AI Systems ignore their ability text, except GAN (hits back +1 when Audited) and Reinforcement Learning (+1 on the meter when it's Deprecated — even shutting it down has a cost, a ready-made example of reward hacking).
@@ -180,17 +180,17 @@ Revisit these numbers once the full card pool (multiple grade bands, both Common
         | AI card | What it does to the team |
         |---|---|
         | Bias in Data | +1 Flag on the team's highest-Token System |
-        | Retraining Pause, Job Disruption | The team's highest-Token System can't Run a Task next turn |
-        | Environmental Footprint | Each player discards 1 card from their Training Set |
+        | Retraining Pause, Job Disruption | The team's highest-Token System can't Score next turn |
+        | Environmental Footprint | Each player discards 1 card from their Data pile |
         | Cognitive Offload | Each player discards 1 card from hand |
         | Training Data, ImageNet, CPU, RAM | The AI speeds up: flip another card now (which also brings launch closer) |
         | CUDA, GPU | All AI Systems get +1 Capability for the rest of the game |
-        | Regulation Debate | Good news: each player may train an extra card next turn |
+        | Regulation Debate | Good news: each player may Add Data twice next turn |
         | Obsolete, Outdated | The team discards 1 Tool of its choice (if it has any) |
         | Tensor | Nothing |
    3. **Check.** Team Tokens reach 45 → everyone wins. The meter goes past 6 → everyone loses. **The Launch pile is empty at the start of an AI phase → launch day arrived and the team wasn't ready: everyone loses.**
 
-   **Why it's interesting to play:** every turn is a choice between scoring and safety. Should your AI Assistant Run a Task for 2 Tokens, or Audit the Neural Network that's adding +1 to the meter every round? The launch deadline makes over-caution lose too, so "just Audit everything" isn't safe either. Students argue about it out loud — that argument is the lesson.
+   **Why it's interesting to play:** every turn is a choice between scoring and safety. Should your AI Assistant Score for 2 Tokens, or Audit the Neural Network that's adding +1 to the meter every round? The launch deadline makes over-caution lose too, so "just Audit everything" isn't safe either. Students argue about it out loud — that argument is the lesson.
 
    **Teacher debrief (2-3 min):** "When did you choose safety over scoring? Was it worth it?" / "Which AI card was the hardest to handle, and why?" / "Did anyone take a shortcut that hurt the team?"
 
@@ -277,6 +277,7 @@ Revisit these numbers once the full card pool (multiple grade bands, both Common
      - **Opening hands re-checked at 25 cards:** the current rule (first player 5 cards and skips their first draw, second player 6) gives the first player 46%. Both players drawing 5 was tried and rejected: 58% for the first player, the same edge Round 11 fixed. Letting the first player also draw on turn 1 is worse still (64% with 5 vs 6, 75% with 5 vs 5).
      - **Watch:** with one base set each, five color pairs have fewer than 25 different cards (Blue+Red 19, Blue+White 21, White+Red 22, Green+Blue 23, Green+Red 24), so those players need second copies from trades or the teacher. One-color decks need 2 copies of most cards: only Green (28 with doubles) and Black qualify; White (24), Red (20), and Blue (18) can't reach 25 alone.
    - **Round 20 — who goes first (after the first playtest)**: the card-flip "Benchmark" rule was replaced by a die roll: the higher roll chooses to go first or second, and ties roll again. Simpler to teach, and choosing is fair because going first and going second are close to even (the first player wins about 46%, Round 19). The first player still skips their first draw, and the second player still opens with 6 cards.
+   - **Round 21 — plainer words for the three moves (after several playtests)**: students mixed up training, Running a Task, and Running an Audit, and "exert" read like a fourth action. Renamed: **Train → Add Data**, **Training Set → Data pile**, **Run a Task → Score** (cards: "Whenever this System scores…"), **Run an Audit → Audit** (kept: once "Run a Task" became "Score" the two no longer sound alike, and audit is a real AI-ethics word), and **exert / ready → turn sideways / upright**. On the cards, "{E} —" now prints as a small sideways-card icon and **Turn sideways:**. The turn step Fetch is now **Draw**. 27 cards' text changed; rules unchanged. Earlier rounds in this log use the old words.
 2. ~~Art direction~~ — settled, now rarity-differentiated:
    - **Common/Uncommon**: a small windowed art box near the top (like a traditional trading card), the rest of the card a solid suit-colored body.
    - **Rare/Chase**: true full-art — the background photo fills the entire card edge to edge, and even the Discuss banner turns translucent so the art shows through it too. The rarity itself is part of what makes a card feel special, not just its stats.

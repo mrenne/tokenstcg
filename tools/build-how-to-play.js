@@ -21,12 +21,12 @@ const card = (name, w, extra = '') =>
   `<div class="cardframe" style="--w:${w}px">${extra}<img class="cardimg" src="${cardSrc(name)}" width="${w}" height="${Math.round(w * 1.4)}" alt="${name} card"></div>`;
 
 const CALLOUTS = [
-  ['Cost', 'Data to deploy it. A diamond means you can also train it.', -7, 5],
-  ['Tokens', 'Points you score each Task.', 107, 5],
+  ['Cost', 'Data to deploy it. A diamond means it can go in your Data pile.', -7, 5],
+  ['Tokens', 'Points you get each time it scores.', 107, 5],
   ['Name', 'The AI idea on the card.', 107, 13],
   ['Capability / Trust', 'Hits this hard · survives this much.', -7, 33],
   ['Type & rarity', 'What it is, its color, and C / U / R.', 107, 43],
-  ['Ability', 'What it does in the game.', -7, 52],
+  ['Ability', 'What it does in the game. The sideways-card icon means: turn this card sideways to use it.', -7, 52],
   ['Definition', 'What it means in real life.', 107, 62],
   ['Discuss', 'A question to talk about.', -7, 85],
 ];
@@ -168,7 +168,7 @@ function build(mode) {
   // Card on the left, one label per band of the card on the right, joined by leader lines.
   const AW = 340, AH = 476;                       // card size on screen (5:7)
   const BANDS = [                                 // [title, body, band centre as % of card height]
-    ['Top of the card', '<i>Cost</i> (left): Data to play it. A diamond means you can train it.<br><i>Name</i> in the middle. <i>Tokens</i> (right): points each Task.', 6],
+    ['Top of the card', '<i>Cost</i> (left): Data to play it. A diamond means it can go in your Data pile.<br><i>Name</i> in the middle. <i>Tokens</i> (right): points each time it scores.', 6],
     ['Capability / Trust', 'How hard it hits · how many Flags it can take.', 31],
     ['Type bar', 'What kind of card, its color, and its rarity letter.', 43],
     ['Ability & Definition', 'What it does in the game · what it means in real life.', 56],
@@ -229,13 +229,13 @@ function build(mode) {
   <div class="turn">
     <div class="turnstep"><div class="badge">1</div><div><b>Reboot</b><span>Turn all your cards upright.</span></div></div>
     <div class="turnstep"><div class="badge">2</div><div><b>Draw</b><span>Take 1 card. The first player skips this on the very first turn.</span></div></div>
-    <div class="turnstep"><div class="badge">3</div><div><b>Train</b><span>Put 1 card face-down for Data.</span></div></div>
-    <div class="turnstep"><div class="badge">4</div><div><b>Play</b><span>Deploy cards. Task or Audit with Systems.</span></div></div>
+    <div class="turnstep"><div class="badge">3</div><div><b>Add Data</b><span>Put 1 card face-down in your Data pile.</span></div></div>
+    <div class="turnstep"><div class="badge">4</div><div><b>Play</b><span>Deploy cards. Score or Audit with Systems.</span></div></div>
   </div>
 </section>
 
 <section>
-  <div class="shead"><div class="step">5</div><h2>Score: Run a Task</h2></div>
+  <div class="shead"><div class="step">5</div><h2>Score</h2></div>
   <div class="duel">
     ${card('AI in Daily Life', 200)}
     <div class="vs"><div class="arrowrow"><svg width="86" height="26" viewBox="0 0 86 26" aria-hidden="true"><path d="M2 13h70" stroke="#5ec8ff" stroke-width="3" fill="none"/><path d="M72 5l12 8-12 8z" fill="#5ec8ff"/></svg></div><div>turn it sideways</div></div>
@@ -245,7 +245,7 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">6</div><h2>Fight: Run an Audit</h2><span class="sub">you can only Audit a card that is already sideways</span></div>
+  <div class="shead"><div class="step">6</div><h2>Fight: Audit</h2><span class="sub">you can only Audit a card that is already sideways</span></div>
   <div class="duel">
     <div class="kw">${card('Neural Network', 220)}<div class="flagchip ok">takes 1 Flag · survives</div></div>
     <div class="vs">
@@ -288,11 +288,12 @@ function build(mode) {
   </div>
   <p class="caption" style="margin:0 auto 26px">More Systems out = each new one costs more. Lose one and the price drops back.</p>
   <div class="missgrid">
-    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5ec8ff" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><div><b>Data comes back</b><span>Your Training Set refreshes every turn. It is never used up.</span></div></div>
-    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff7a90" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg><div><b>Scoring exposes you</b><span>Only sideways Systems can be Audited. Tasking turns yours sideways.</span></div></div>
+    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5ec8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="11" width="15" height="10.5" rx="2"/><path d="M7 6.5h7.5a6 6 0 0 1 6 6V17"/><path d="m17.5 14 3 3 3-3"/></svg><div><b>Sideways means used</b><span>Scoring, Auditing, paying Data, and Tool abilities all turn a card sideways. Everything turns upright at Reboot.</span></div></div>
+    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5ec8ff" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><div><b>Data comes back</b><span>Your Data pile turns upright every turn. It is never used up.</span></div></div>
+    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff7a90" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg><div><b>Scoring exposes you</b><span>Only sideways Systems can be Audited. Scoring turns yours sideways.</span></div></div>
     <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff7a90" stroke-width="2" stroke-linecap="round"><path d="M6 21V4"/><path d="M6 5h11l-2.2 3.5L17 12H6" fill="#ff7a90" fill-opacity=".25"/></svg><div><b>Flags never heal</b><span>Damage stays all game unless a card removes it.</span></div></div>
     <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5ec8ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Tools act right away</b><span>New Systems wait a turn. Tools don't.</span></div></div>
-    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b955" stroke-width="2" stroke-linejoin="round"><rect x="4" y="7.5" width="9" height="12" rx="2"/><path d="M15.5 5.5l3.5 3.5-3.5 3.5"/><path d="M19 9h-6"/></svg><div><b>Big Data still costs a turn</b><span>A System you turn sideways to pay can't Task, and it can be Audited.</span></div></div>
+    <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b955" stroke-width="2" stroke-linejoin="round"><rect x="4" y="7.5" width="9" height="12" rx="2"/><path d="M15.5 5.5l3.5 3.5-3.5 3.5"/><path d="M19 9h-6"/></svg><div><b>Big Data still costs a turn</b><span>A System you turn sideways to pay can't Score, and it can be Audited.</span></div></div>
     <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff7a90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-9 9H5.5v-4z"/><path d="M4 4l16 16"/></svg><div><b>Tools can be removed</b><span>Each color has one Action that discards a Tool.</span></div></div>
     <div class="miss"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3"/><path d="M20 17H9l3 3"/><path d="M20 7v4"/><path d="M4 17v-4"/></svg><div><b>Out of fresh data</b><span>Deck empty when you need a card? Shuffle your discard pile into a new deck and lose 1 Token.</span></div></div>
   </div>

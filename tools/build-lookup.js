@@ -202,7 +202,7 @@ function cardPage(c, i) {
     `<span>${RARITY[c.rarity]}</span>`,
     `<span>Card ${c.n}/${TOTAL}</span>`,
   ].join('');
-  const stats = c.cap ? ` It has <b>Capability ${c.cap}</b> (how hard it hits) and <b>Trust ${c.trust}</b> (how many Flags it can take), and scores <b>${c.tokens} Token${c.tokens === 1 ? '' : 's'}</b> each time it Runs a Task.` : '';
+  const stats = c.cap ? ` It has <b>Capability ${c.cap}</b> (how hard it hits) and <b>Trust ${c.trust}</b> (how many Flags it can take), and earns <b>${c.tokens} Token${c.tokens === 1 ? '' : 's'}</b> each time it scores.` : '';
   const legacy = c.legacy ? ' It\'s a <b>Legacy</b> Tool: old tech that a Tool-removal card can discard for a bonus card.' : '';
   const lab = c.lab && fs.existsSync(path.join(OUT, c.slug, c.lab, 'index.html'))
     ? `<a class="lab" href="${c.lab}">Try the hands-on lab</a>` : '';
@@ -236,7 +236,7 @@ ${crumbs([['Home', '../../'], ['Look Up Your Card', '../'], [c.name]])}
 
 <section aria-labelledby="game">
   <h2 id="game">In the game</h2>
-  <p class="muted">${c.rule ? esc(c.rule) + ' ' : ''}It costs <b>${c.cost} Data</b> to play${c.trainable ? ', and you can put it in your Training Set' : ', and it can\'t go in your Training Set'}.${stats}${legacy} <a href="../../how_to_play/">How to play</a></p>
+  <p class="muted">${c.rule ? esc(c.rule) + ' ' : ''}It costs <b>${c.cost} Data</b> to play${c.trainable ? ', and you can put it in your Data pile' : ', and it can\'t go in your Data pile'}.${stats}${legacy} <a href="../../how_to_play/">How to play</a></p>
 </section>
 
 <nav class="nav" aria-label="More cards">

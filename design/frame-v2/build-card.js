@@ -55,7 +55,11 @@ const floppy = cls => `<svg class="${cls}" viewBox="0 0 14 14" shape-rendering="
   '<rect x="4" y="1" width="6" height="4" fill="#c9cfdb"/><rect x="8" y="2" width="1" height="2" fill="#3f55c4"/>' + // metal shutter
   '<rect x="3" y="7" width="8" height="6" fill="#f5f5f2"/><rect x="4" y="9" width="6" height="1" fill="#7f9be0"/><rect x="4" y="11" width="6" height="1" fill="#7f9be0"/>' + // label
   '</svg>';
-const withFloppy = html => html.replace(/💾/g, floppy('floppy-inline'));
+// "{E} —" in the card text means "turn this card sideways to use this": drawn as a small card lying on its
+// side with an arrow, then the words, so students see the gesture instead of decoding a letter
+const turnIcon = '<svg class="turn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Turn sideways">' +
+  '<rect x="1.5" y="11" width="15" height="10.5" rx="2"/><path d="M7 6.5h7.5a6 6 0 0 1 6 6V17"/><path d="m17.5 14 3 3 3-3"/></svg>';
+const withFloppy = html => html.replace(/💾/g, floppy('floppy-inline')).replace(/\{E\}\s*—\s*/g, turnIcon + '<strong class="turn">Turn sideways:</strong> ');
 
 const RARITY_LETTER = { common: 'C', uncommon: 'U', rare: 'R', chase: '★' };
 // Per-color palettes. Only green is tuned for this proof; the rest follow once the look is approved.
@@ -267,6 +271,8 @@ const CSS = `
   .v2-text .ln b{ display:block; font:700 24px/1 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--label); margin-bottom:6px; }
   .v2-text .ln p{ margin:0; color:var(--ink); font-size:28px; line-height:1.34; }
   .v2-text .kw{ font-family:'Baloo 2',sans-serif; font-weight:700; font-style:italic; }
+  .v2-text .turn-ico{ width:1.05em; height:1.05em; vertical-align:-.17em; margin-right:.22em; color:var(--label); }
+  .v2-text strong.turn{ font-weight:800; color:var(--label); }
   .v2-discuss{ left:24px; right:24px; top:774px; bottom:22px; --r:34px; padding:26px 44px 40px; border-radius:var(--r); --bk:var(--discussBracket);
     background:
       radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.35), transparent 55%),

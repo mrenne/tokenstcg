@@ -60,11 +60,11 @@
 <div class="readcard">
   <img class="card-img" src="../../../assets/cards/diffusion-model.webp" alt="Diffusion Model card">
   <dl>
-    <dt>Cost</dt><dd>Top left. Data you pay to play it. A <b>diamond</b> around the number means you can also train it (see step 4).</dd>
-    <dt>Tokens</dt><dd>Top right. Coins = points you score each time it Runs a Task.</dd>
+    <dt>Cost</dt><dd>Top left. Data you pay to play it. A <b>diamond</b> around the number means it can go in your Data pile (see step 4).</dd>
+    <dt>Tokens</dt><dd>Top right. Coins = points you get each time it scores.</dd>
     <dt>CAP / TRU</dt><dd>Capability (how hard it hits) and Trust (how many Flags it can take). Only Systems have these.</dd>
     <dt>Type bar</dt><dd>The kind of card, its color, and its rarity letter: C, U, R, or ★.</dd>
-    <dt>Ability</dt><dd>What it does in the game. <b>{E}</b> means "turn this card sideways to use it," once per turn.</dd>
+    <dt>Ability</dt><dd>What it does in the game. <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-label="sideways-card icon"><rect x="1.5" y="11" width="15" height="10.5" rx="2"/><path d="M7 6.5h7.5a6 6 0 0 1 6 6V17"/><path d="m17.5 14 3 3 3-3"/></svg> <b>Turn sideways:</b> means "turn this card sideways to use it," once per turn.</dd>
     <dt>Definition</dt><dd>What the idea means in real life.</dd>
     <dt>Discuss</dt><dd>A question to talk about.</dd>
   </dl>
@@ -88,19 +88,19 @@
 
 <h2><span class="num">4</span>Take a turn in this order</h2>
 <div class="steps">
-  <div class="step"><b>1. Reboot</b>Turn all your cards upright, including your Training Set.</div>
+  <div class="step"><b>1. Reboot</b>Turn all your cards upright, including your Data pile.</div>
   <div class="step"><b>2. Draw</b>Take 1 card. (The first player skips this on the very first turn.)</div>
-  <div class="step"><b>3. Train</b>Once per turn, put 1 card with a diamond cost face-down in your <b>Training Set</b>.</div>
-  <div class="step"><b>4. Play</b>Deploy cards, Run Tasks and Audits, and use Tools, in any order.</div>
+  <div class="step"><b>3. Add Data</b>Once per turn, put 1 card with a diamond cost face-down in your <b>Data pile</b>.</div>
+  <div class="step"><b>4. Play</b>Deploy cards, Score and Audit with Systems, and use Tools, in any order.</div>
 </div>
-<p><b>Paying Data:</b> each face-down card in your Training Set is worth 1 Data. To deploy a card, turn that many Training Set cards sideways. They come back at your next Reboot, so your Data refreshes every turn.</p>
+<p><b>Paying Data:</b> each face-down card in your Data pile is worth 1 Data. To deploy a card, turn that many Data pile cards sideways. They come back at your next Reboot, so your Data refreshes every turn.</p>
 
 <div class="page-break"></div>
 
-<h2><span class="num">5</span>Score: Run a Task</h2>
+<h2><span class="num">5</span>Score</h2>
 <p>Turn one of your Systems sideways. Add its Tokens (the coins in the top right) to your tracker. <b>First to 15 Tokens wins.</b></p>
 
-<h2><span class="num">6</span>Fight: Run an Audit</h2>
+<h2><span class="num">6</span>Fight: Audit</h2>
 <p>Turn one of your Systems sideways and pick one of your opponent's Systems that is <b>already sideways</b>. You can't Audit a System that's upright.</p>
 <ul>
   <li>Both Systems hit each other <b>at the same time</b>. Each puts Flags on the other equal to its own <b>Capability</b>.</li>
@@ -122,13 +122,13 @@
 <div class="cols">
   <div>
     <div class="box"><b>Systems get more expensive.</b> Your 3rd System costs +1 Data, your 4th +2, and so on. If one is Deprecated, the price drops back.</div>
-    <div class="box"><b>Scoring exposes you.</b> Running a Task turns your System sideways, and only sideways Systems can be Audited.</div>
-    <div class="box"><b>Data comes back.</b> Your Training Set is never used up; it refreshes at every Reboot.</div>
+    <div class="box"><b>Scoring exposes you.</b> Scoring turns your System sideways, and only sideways Systems can be Audited.</div>
+    <div class="box"><b>Sideways means used.</b> Scoring, Auditing, paying Data, and Tools all turn cards sideways. Everything turns upright at Reboot.</div>
     <div class="box"><b>Out of fresh data.</b> Deck empty when you need a card? Shuffle your discard pile into a new deck and lose 1 Token.</div>
   </div>
   <div>
     <div class="box"><b>New Systems wait a turn.</b> Tools and Actions work right away.</div>
-    <div class="box"><b>Big Data still costs a turn.</b> A System turned sideways to pay can't Task, and it can be Audited.</div>
+    <div class="box"><b>Big Data still costs a turn.</b> A System turned sideways to pay can't Score, and it can be Audited.</div>
     <div class="box"><b>Tools can be removed.</b> Each color has one Action that discards a Tool.</div>
   </div>
 </div>

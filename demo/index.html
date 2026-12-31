@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
-  :root{ --ground:#060913; --panel:#0f1426; --panel-2:#161c33; --rule:#232b47; --text:#eef2fb; --muted:#9aa6c4; --accent:#5ec8ff; --warm:#f0913f; --w:104px; }
+  :root{ --ground:#060913; --panel:#0f1426; --panel-2:#161c33; --rule:#232b47; --text:#eef2fb; --muted:#9aa6c4; --accent:#5ec8ff; --warm:#f0913f; --w:clamp(104px, 10.4vw, 136px); }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--ground); color:var(--text); font:16px/1.5 'Manrope',system-ui,sans-serif; }
-  .wrap{ max-width:1080px; margin:0 auto; padding:20px 16px 48px; }
+  .wrap{ max-width:1320px; margin:0 auto; padding:20px 16px 48px; }
   h1,h2,h3{ font-family:'Baloo 2',system-ui,sans-serif; margin:0; line-height:1.15; }
   a{ color:var(--accent); }
   .crumbs ol{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0; padding:0; list-style:none; font:600 16px 'JetBrains Mono',monospace; }
@@ -37,7 +37,7 @@
   .side{ background:var(--panel); border:1px solid var(--rule); border-radius:18px; padding:14px; margin-bottom:12px; }
   .side > header{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; margin-bottom:10px; }
   .side h3{ font-size:20px; }
-  .side.opp{ --w:84px; padding:10px 14px; }
+  .side.opp{ --w:clamp(84px, 8.2vw, 108px); padding:10px 14px; }
   .track{ display:flex; align-items:center; gap:4px; font-weight:800; }
   .track i{ width:13px; height:13px; border-radius:50%; border:1.5px solid var(--warm); }
   .track i.on{ background:var(--warm); }
@@ -71,9 +71,16 @@
     .c.up .face{ animation:up .45s ease-out; } @keyframes up{ from{ transform:rotate(90deg); } }
     .c.new{ animation:drop .4s ease-out; } @keyframes drop{ from{ opacity:0; transform:translateY(-18px); } }
   }
+  /* laptops and up: larger text to match the larger cards */
+  @media (min-width:1000px){
+    body{ font-size:18px; } .coach{ padding:18px 26px; } .coach h2{ font-size:32px; } .coach .n{ font-size:15px; } .btn{ min-height:56px; padding:12px 32px; font-size:19px; }
+    .side h3{ font-size:24px; } .zone h4{ font-size:16px; } .track i{ width:17px; height:17px; } .flag{ min-width:38px; height:38px; font-size:20px; }
+  }
   @media (max-width:640px){
-    :root{ --w:78px; } .side.opp{ --w:70px; } .side.opp .zone.grow{ flex-basis:130px; }
+    :root{ --w:88px; } .side.opp{ --w:76px; } .side.opp .zone.grow{ flex-basis:130px; }
     .coach{ grid-template-columns:1fr; padding:12px 14px; } .coach h2{ font-size:21px; } .coach p{ font-size:15px; line-height:1.4; }
+    /* Tools and Deck share a row; the Data pile sits right above the hand */
+    .side:not(.opp) .zone:nth-child(3){ order:1; } .side:not(.opp) .zone:nth-child(5){ order:2; }
     .side{ padding:10px; } .track i{ width:9px; height:9px; gap:3px; } .zone{ padding:8px 10px 10px; } .cards{ gap:8px; }
   }
 </style>

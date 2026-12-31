@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tokens Playmat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* two landscape Letter sheets per player, side by side; card outlines are real size (2.5 x 3.5 in) */
+  @page { size: 11in 8.5in; margin: 0.35in; }
+  .half { width: 10.3in; height: 7.78in; display: grid; grid-template-rows: 3.86in 3.86in; gap: 0.06in; }
+  .band { display: grid; gap: 0.06in; min-width: 0; }
+  .band.tools { grid-template-columns: 5.35in 1fr; } .band.piles { grid-template-columns: 2.66in 2.66in 1fr; }
+  .z { border: 1.5pt solid #1b1f2a; border-radius: 8pt; overflow: hidden; display: grid; grid-template-rows: 0.29in 1fr; min-width: 0; }
+  .z > header { display: flex; align-items: baseline; gap: 7pt; padding: 3pt 8pt 0; white-space: nowrap; }
+  .z > header b { font: 800 13pt/1 'Baloo 2', sans-serif; } .z > header span { font-size: 8.5pt; line-height: 1; color: #4b5468; }
+  .spots { display: flex; justify-content: space-evenly; align-items: center; }
+  .spot { width: 2.5in; height: 3.5in; border: 1pt dashed #9aa3b5; border-radius: 9pt; display: grid; place-content: center; text-align: center; color: #8a93a6; font-size: 9.5pt; line-height: 1.35; }
+  .spot b { display: block; color: #5a6478; font-size: 12pt; }
+  .spot.side { width: 3.5in; height: 2.5in; }
+  .track { display: grid; grid-template-columns: repeat(4, 0.8in); gap: 0.07in 0.3in; place-content: center; }
+  .track i { width: 0.8in; height: 0.8in; border: 1.2pt solid #9aa3b5; border-radius: 50%; display: grid; place-items: center; font: 800 20pt/1 'Baloo 2', sans-serif; }
+  .track i.win { background: #fde7d3; border-color: #e0843c; }
+  .help { padding: 4pt 12pt 0; font-size: 12pt; line-height: 1.36; } .help ol { margin-bottom: 5pt; } .help li { margin-bottom: 1.5pt; } .help p { margin-bottom: 4pt; }
+  .help small { display: block; margin-top: 5pt; font-size: 7.5pt; color: #5a6478; }
+</style><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @media screen {
+    html { background: #060913; }
+    body { background: #060913; margin: 0; padding: 16px 16px 48px; }
+    .paper { background: #fff; max-width: 8.5in; margin: 0 auto; padding: 0.5in; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+    .page-break { border-top: 2px dashed #c9cfdb; margin: 0.45in -0.5in; }
+    .foot { position: static; margin-top: 0.3in; }
+    .toolbar { max-width: 8.5in; margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font: 700 15px/1.3 'Manrope', system-ui, sans-serif; color: #c9d3ea; }
+    .toolbar a { color: #5ec8ff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .toolbar a:hover { text-decoration: underline; }
+    .toolbar .right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .toolbar small { font-weight: 600; color: #8b97b3; }
+    .toolbar button { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #5ec8ff; color: #06122a; font: 800 15px/1 'Manrope', sans-serif; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #f0913f; outline-offset: 2px; }
+  }
+  @media screen and (max-width: 8.6in) {
+    .paper { padding: 18px; }
+    .page-break { margin: 28px -18px; }
+    .cols, .readcard { grid-template-columns: 1fr !important; }
+    .steps { grid-template-columns: 1fr 1fr !important; }
+    .sheet { width: auto !important; height: auto !important; grid-template-columns: 1fr !important; grid-template-rows: none !important; }
+    .sheet > *:not(:first-child) { display: none; }
+    .strips { height: auto !important; }
+    .strip { min-height: 1.3in; padding: 10px 14px !important; }
+    .strip h3 { font-size: 26pt !important; }
+    .scale img { width: 100% !important; }
+    .scale { gap: 4px !important; }
+    .scale .slot { padding: 4px 3px !important; }
+    .scale .slot b { font-size: 8.5pt !important; }
+    .arrow { font-size: 6.5pt !important; gap: 8px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print { .toolbar { display: none !important; } }
+</style>
+<style>
+  @media screen { .paper { max-width: 11in; padding: 0.35in; overflow-x: auto; } .page-break { width: 10.3in; margin: 0.3in 0; } .toolbar { max-width: 11in; } }
+</style>
+</head>
+<body>
+<nav class="toolbar" aria-label="Handout">
+  <a href="../../">← Educator Resources</a>
+  <span class="right"><small>Print landscape on US Letter at 100%, one set per player</small><button type="button" onclick="window.print()">Print</button></span>
+</nav>
+<main class="paper">
+<section class="half" aria-label="Left sheet">
+  <div class="z"><header><b>Systems</b><span>Your AI. Upright = ready. Sideways = used this turn. Overlap or spread out if you have more than three.</span></header>
+    <div class="spots"><div class="spot"><b>System</b>upright: ready</div><div class="spot"><b>System</b>put Flag counters<br>on the card</div><div class="spot side"><b>System</b>sideways: used to<br>Score or Audit this turn</div></div></div>
+  <div class="z"><header><b>Data pile</b><span>Add 1 face-down card per turn. Each card is 1 Data. Overlap them so you can count them.</span></header>
+    <div class="spots"><div class="spot"><b>Data to spend</b>face-down, upright</div><div class="spot side"><b>Data spent</b>face-down, sideways<br>until your next Reboot</div></div></div>
+</section>
+<div class="page-break"></div>
+<section class="half" aria-label="Right sheet">
+  <div class="band tools">
+    <div class="z"><header><b>Tools</b><span>Stay out. Use each once a turn.</span></header>
+      <div class="spots"><div class="spot"><b>Tool</b></div><div class="spot"><b>Tool</b></div></div></div>
+    <div class="z"><header><b>Your turn</b></header>
+      <div class="help"><ol><li><b>Reboot:</b> turn all your cards upright.</li><li><b>Draw</b> 1 card. (First player skips this on turn 1.)</li><li><b>Add Data:</b> put 1 diamond-cost card in your Data pile.</li><li><b>Play:</b> deploy cards, Score, Audit, use Tools.</li></ol>
+        <p><b>Score:</b> turn a System sideways, gain its Tokens.</p><p><b>Audit:</b> turn a System sideways, pick an opponent's sideways System. Both take Flags.</p><p><b>New Systems</b> wait until your next turn. Your 3rd System costs +1 Data, your 4th +2.</p>
+        <small>Tokens TCG · tokenstcg.com · CC BY-NC-SA 4.0</small></div></div>
+  </div>
+  <div class="band piles">
+    <div class="z"><header><b>Deck</b><span>Face-down.</span></header><div class="spots"><div class="spot"><b>Deck</b>draw here</div></div></div>
+    <div class="z"><header><b>Discard pile</b><span>Face-up.</span></header><div class="spots"><div class="spot"><b>Discard</b>used and knocked-out<br>cards</div></div></div>
+    <div class="z"><header><b>Tokens</b><span>Move a counter as you score. First to 15 wins.</span></header>
+      <div class="track"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i class="win">15</i></div></div>
+  </div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a Turn · Tokens TCG</title>
+<meta name="description" content="A three-minute guided demo of Tokens TCG: play two turns, step by step, then print the cards and play for real.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ground:#060913; --panel:#0f1426; --panel-2:#161c33; --rule:#232b47; --text:#eef2fb; --muted:#9aa6c4; --accent:#5ec8ff; --warm:#f0913f; --w:104px; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ground); color:var(--text); font:16px/1.5 'Manrope',system-ui,sans-serif; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:20px 16px 48px; }
+  h1,h2,h3{ font-family:'Baloo 2',system-ui,sans-serif; margin:0; line-height:1.15; }
+  a{ color:var(--accent); }
+  .crumbs ol{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0; padding:0; list-style:none; font:600 16px 'JetBrains Mono',monospace; }
+  .crumbs li{ display:flex; align-items:center; gap:10px; color:var(--text); }
+  .crumbs li + li::before{ content:"›"; color:var(--muted); font-size:18px; }
+  .crumbs a{ display:inline-flex; align-items:center; min-height:44px; padding:0 10px; margin-left:-10px; text-decoration:none; }
+  h1{ font-size:clamp(32px,5vw,48px); }
+  .lede{ margin:4px 0 16px; color:var(--muted); max-width:62ch; }
+
+  /* the coach stays in view while the board scrolls */
+  .coach{ position:sticky; top:8px; z-index:10; display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:center; padding:16px 20px; margin-bottom:14px;
+    background:#13203c; border:2px solid var(--accent); border-radius:18px; box-shadow:0 14px 34px rgba(0,0,0,.55); }
+  .coach .n{ grid-column:1/-1; font:600 13px 'JetBrains Mono',monospace; color:var(--accent); }
+  .coach h2{ font-size:26px; outline:none; }
+  .coach p{ margin:2px 0 0; max-width:66ch; }
+  .coach .hint{ color:#ffd0a6; font-weight:700; min-height:0; }
+  .btn{ min-height:48px; padding:10px 24px; border-radius:999px; border:0; background:var(--accent); color:#06122a; font:800 16px/1.2 'Manrope',sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  .btn.ghost{ background:transparent; color:var(--text); border:1.5px solid rgba(94,200,255,.55); }
+  .btn:focus-visible, .c:focus-visible, a:focus-visible{ outline:3px solid var(--warm); outline-offset:3px; }
+
+  .side{ background:var(--panel); border:1px solid var(--rule); border-radius:18px; padding:14px; margin-bottom:12px; }
+  .side > header{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; margin-bottom:10px; }
+  .side h3{ font-size:20px; }
+  .side.opp{ --w:84px; padding:10px 14px; }
+  .track{ display:flex; align-items:center; gap:4px; font-weight:800; }
+  .track i{ width:13px; height:13px; border-radius:50%; border:1.5px solid var(--warm); }
+  .track i.on{ background:var(--warm); }
+  .track span{ margin-left:8px; min-width:5.2em; }
+  .zones{ display:flex; flex-wrap:wrap; gap:10px; }
+  .zone{ border:2px dashed #35406a; border-radius:14px; padding:8px 12px 12px; min-width:0; }
+  .zone.grow{ flex:1 1 300px; }
+  .zone h4{ margin:0 0 8px; font:700 14px/1.2 'Manrope',sans-serif; color:var(--muted); }
+  .cards{ display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; min-height:calc(var(--w) * 1.4); }
+
+  .c{ position:relative; display:block; flex:none; width:var(--w); height:calc(var(--w) * 1.4); padding:0; border:0; background:none; border-radius:8px; cursor:pointer; color:inherit; }
+  .c .face{ position:absolute; left:50%; top:50%; width:var(--w); height:calc(var(--w) * 1.4); margin:calc(var(--w) * -.7) 0 0 calc(var(--w) * -.5); border-radius:7px; background:center/cover #17305c; }
+  .c img.face{ display:block; }
+  .c.side90{ width:calc(var(--w) * 1.4); height:var(--w); }
+  .c.side90 .face{ transform:rotate(90deg); }
+  .c.t{ box-shadow:0 0 0 4px var(--warm); }
+  .flag{ position:absolute; z-index:2; right:-8px; top:-8px; min-width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#e5484d; border:2px solid #fff; color:#fff; font:800 16px/1 'Baloo 2',sans-serif; }
+  .fan .c + .c{ margin-left:calc(var(--w) * -.72); }
+  .fan .c.side90 + .c.side90{ margin-left:calc(var(--w) * -1.12); }
+  .fan .c .face{ box-shadow:-3px 0 8px rgba(0,0,0,.6); }
+  .empty{ color:#6f7ba0; font-size:14px; }
+  .talk{ font:800 clamp(21px,3vw,28px)/1.25 'Baloo 2',sans-serif; margin:6px 0 !important; }
+  .end{ display:flex; flex-wrap:wrap; gap:10px; grid-column:1/-1; margin-top:8px; }
+  footer{ color:var(--muted); font-size:14px; margin-top:20px; }
+  [hidden]{ display:none !important; }
+
+  @media (prefers-reduced-motion:no-preference){
+    .c.t{ animation:pulse 1.3s ease-in-out infinite; }
+    @keyframes pulse{ 50%{ box-shadow:0 0 0 8px rgba(240,145,63,.45); } }
+    .c.turned .face{ animation:turn .45s ease-out; } @keyframes turn{ from{ transform:rotate(0); } }
+    .c.up .face{ animation:up .45s ease-out; } @keyframes up{ from{ transform:rotate(90deg); } }
+    .c.new{ animation:drop .4s ease-out; } @keyframes drop{ from{ opacity:0; transform:translateY(-18px); } }
+  }
+  @media (max-width:640px){
+    :root{ --w:78px; } .side.opp{ --w:70px; } .side.opp .zone.grow{ flex-basis:130px; }
+    .coach{ grid-template-columns:1fr; padding:12px 14px; } .coach h2{ font-size:21px; } .coach p{ font-size:15px; line-height:1.4; }
+    .side{ padding:10px; } .track i{ width:9px; height:9px; gap:3px; } .zone{ padding:8px 10px 10px; } .cards{ gap:8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Demo</span></li></ol></nav>
+  <h1>Try a turn</h1>
+  <p class="lede">Play two turns of Tokens in about three minutes. Follow the blue box and tap the glowing card. The real game is played with printed cards and no screens.</p>
+
+  <section class="coach" aria-label="Guide">
+    <div class="n" id="n"></div>
+    <div aria-live="polite"><h2 id="t" tabindex="-1"></h2><p id="x"></p><p class="hint" id="h" hidden></p></div>
+    <button class="btn" id="go" type="button"></button>
+    <div class="end" id="end" hidden>
+      <a class="btn" href="../design/print/tokens-print-and-play.pdf" download>Print the cards (free PDF)</a>
+      <a class="btn ghost" href="../how_to_play/">Full How to Play</a>
+      <a class="btn ghost" href="../educator_resources/">Educator Resources</a>
+      <button class="btn ghost" type="button" id="again">Play the demo again</button>
+    </div>
+  </section>
+
+  <div id="board"></div>
+  <footer>This demo follows a script, so only the glowing cards respond. In the real game, you decide what to play and when.</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); };
+  var IMG = '../assets/cards/', BACK = '../assets/home-background.jpg';
+  var slug = function(n){ return n.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
+  var S, step, was;
+
+  function fresh(){
+    return {
+      you: 2, opp: 0, deck: 21,
+      hand: ['Sensor', 'Bias in Data', 'Training Data', 'Search Tree'],
+      sys: [{ n:'Neural Network', side:true, flags:0 }], tools: [{ n:'CPU', side:false }],
+      data: [true, false],            // true = sideways (spent)
+      disc: [], osys: [{ n:'Explainability', side:false, flags:0 }], odisc: []
+    };
+  }
+  var sys = function(n){ return S.sys.filter(function(c){ return c.n === n; })[0]; };
+  function reboot(){ S.sys.concat(S.tools).forEach(function(c){ c.side = false; }); S.data = S.data.map(function(){ return false; }); }
+
+  // on: which board items respond ("hand:Sensor", "sys:...", "osys:...", "deck"); go: label for a button instead
+  // do: what happens; no: hints for likely wrong taps
+  var STEPS = [
+    { t:'Your turn starts', go:'Reboot', x:'You used these cards last turn, so some are sideways. <b>Sideways means used.</b> Reboot turns all your cards upright again.', do:reboot },
+    { t:'Draw a card', on:['deck'], x:'Tap your deck to draw 1 card.', do:function(){ S.hand.push('Classifier'); S.deck--; } },
+    { t:'Add Data', on:['hand:Sensor', 'hand:Bias in Data', 'hand:Training Data'], x:'Once a turn, put a card from your hand face-down in your Data pile. Each card there gives you 1 Data. Pick any glowing card: you won\u2019t play it, you\u2019ll <b>spend</b> it.',
+      no:{ 'hand:Search Tree':'Search Tree has no diamond around its cost, so it can\u2019t go in the Data pile.', 'hand:Classifier':'Save Classifier. You\u2019ll play it next.' },
+      do:function(id){ S.hand.splice(S.hand.indexOf(id.slice(5)), 1); S.data.push(false); } },
+    { t:'Deploy a System', on:['hand:Classifier'], x:'Classifier costs <b>2</b> (top-left corner). Tap it to play it. Two cards in your Data pile turn sideways to pay.',
+      do:function(){ S.hand.splice(S.hand.indexOf('Classifier'), 1); S.sys.push({ n:'Classifier', side:false, flags:0 }); S.data = [true, true, false]; } },
+    { t:'Score', on:['sys:Neural Network'], x:'Classifier is new, so it waits until your next turn. Neural Network is ready. Tap it: it turns sideways and earns its <b>2 Tokens</b> (the coins in its corner).',
+      no:{ 'sys:Classifier':'New Systems wait a turn before they can Score or Audit.' },
+      do:function(){ sys('Neural Network').side = true; S.you += 2; } },
+    { t:'You\u2019re exposed now', go:'See their turn', see:'sys:Neural Network', x:'You have 4 Tokens. But only <b>sideways</b> Systems can be Audited, and Neural Network is sideways. Scoring is always a risk.', do:function(){ S.osys[0].side = true; S.opp += 2; } },
+    { t:'Your opponent scored', go:'Start your turn', see:'osys:Explainability', x:'They could have Audited Neural Network. They chose to Score with Explainability instead, so now <b>their</b> card is sideways. On your turn you Reboot, draw, and Add Data again.',
+      do:function(){ reboot(); S.hand.push('Bias in Data'); S.deck--; S.hand.splice(0, 1); S.data.push(false); } },
+    { t:'Score with your new System', on:['sys:Classifier'], x:'Classifier has waited a turn, so it\u2019s ready. Tap it to Score.', no:{ 'sys:Neural Network':'Keep Neural Network upright. You\u2019ll need it in a moment.' },
+      do:function(){ sys('Classifier').side = true; S.you += 2; } },
+    { t:'Audit: choose your System', on:['sys:Neural Network'], x:'Explainability is sideways, so you can Audit it. Neural Network hits hard: its first number, <b>Capability</b>, is 4. Tap it.',
+      no:{ 'osys:Explainability':'That\u2019s your target. First tap your own System, Neural Network.' }, do:function(){ sys('Neural Network').side = true; } },
+    { t:'Audit: choose your target', on:['osys:Explainability'], x:'Now tap Explainability. Both Systems hit at the same time, and each one puts Flags on the other.',
+      do:function(){ S.osys[0].flags = 4; sys('Neural Network').flags = 1; } },
+    { t:'4 Flags beats 3 Trust', go:'Knock it out', see:'osys:Explainability', x:'Explainability can only take 3 Flags (its second number, <b>Trust</b>), so it\u2019s <b>Deprecated</b>: out of the game. It hit back for 1, but Neural Network has 2 Trust, so it survives with a Flag on it.',
+      do:function(){ S.odisc.push(S.osys.pop().n); } },
+    { t:'Talk about it', go:'We talked about it', x:'Every card ends with a question. This is the real point of the game. Explainability asks:<p class="talk">Should self-driving cars be required to explain every decision? Why?</p>', do:function(){ S.you = 15; } },
+    { t:'That\u2019s how you play', end:true, x:'Keep taking turns, and the first player to <b>15 Tokens</b> wins. Now try it the way it\u2019s meant to be played: printed cards, a table, and a friend.' }
+  ];
+
+  // ---- drawing ----
+  function cardHtml(id, name, c){
+    c = c || {};
+    var st = STEPS[step], t = (st.on || []).indexOf(id) >= 0, key = id + '#' + (c.i || 0), cls = 'c';
+    if (c.side) cls += ' side90';
+    if (t) cls += ' t';
+    if (was && !(key in was)) cls += ' new'; else if (was && was[key] !== !!c.side) cls += c.side ? ' turned' : ' up';
+    now[key] = !!c.side;
+    var label = (name || c.label) + (c.side ? ', sideways' : '') + (c.flags ? ', ' + c.flags + ' Flag' + (c.flags > 1 ? 's' : '') : '');
+    var face = name ? '<img class="face" src="' + IMG + slug(name) + '.webp" alt="" width="104" height="146">' : '<span class="face" style="background-image:url(' + BACK + ')"></span>';
+    var inner = face + (c.flags ? '<span class="flag" aria-hidden="true">' + c.flags + '</span>' : '');
+    return '<button type="button" class="' + cls + '" data-id="' + id + '" aria-label="' + label + (t ? ' (tap this)' : '') + '">' + inner + '</button>';
+  }
+  var now;
+  function zone(title, html, grow, fan){ return '<div class="zone' + (grow ? ' grow' : '') + '"><h4>' + title + '</h4><div class="cards' + (fan ? ' fan' : '') + '">' + (html || '<span class="empty">None yet</span>') + '</div></div>'; }
+  function track(n){ var o = ''; for (var i = 1; i <= 15; i++) o += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return '<div class="track" role="img" aria-label="' + n + ' of 15 Tokens">' + o + '<span>' + n + ' Tokens</span></div>'; }
+  function list(pre, a){ return a.map(function(c){ return cardHtml(pre + ':' + c.n, c.n, c); }).join(''); }
+
+  function draw(){
+    var st = STEPS[step]; now = {};
+    var left = S.data.filter(function(d){ return !d; }).length;
+    var data = S.data.map(function(d, i){ return cardHtml('data', '', { side:d, i:i, label:'Data card' }); }).sort(function(a, b){ return (a.indexOf('side90') >= 0) - (b.indexOf('side90') >= 0); }).join('');
+    $('board').innerHTML =
+      '<section class="side opp" aria-label="Your opponent"><header><h3>Your opponent</h3>' + track(S.opp) + '</header><div class="zones">' +
+        zone('Systems', list('osys', S.osys), true) + zone('Discard pile', S.odisc.map(function(n){ return cardHtml('odisc:' + n, n); }).join('')) + '</div></section>' +
+      '<section class="side" aria-label="You"><header><h3>You</h3>' + track(S.you) + '</header><div class="zones">' +
+        zone('Systems', list('sys', S.sys), true) + zone('Tools', list('tool', S.tools)) +
+        zone('Data pile: ' + left + ' of ' + S.data.length + ' left to spend', data, false, true) +
+        zone('Deck', cardHtml('deck', '', { label:'Your deck' })) +
+        zone('Your hand (keep it secret)', S.hand.map(function(n){ return cardHtml('hand:' + n, n); }).join(''), true) + '</div></section>';
+    was = now;
+    $('n').textContent = 'Step ' + (step + 1) + ' of ' + STEPS.length;
+    $('t').textContent = st.t; $('x').innerHTML = st.x; $('h').hidden = true;
+    $('go').hidden = !st.go; $('go').textContent = st.go || ''; $('end').hidden = !st.end;
+  }
+  function advance(id){
+    STEPS[step].do(id); step++; draw();
+    $('t').focus({ preventScroll:true });
+    // bring the glowing card (or the card the step describes) into view, below the guide
+    var see = STEPS[step].see, t = see ? document.querySelector('[data-id="' + see + '"]') : document.querySelector('.c.t');
+    if (t) { var r = t.getBoundingClientRect(), top = document.querySelector('.coach').getBoundingClientRect().bottom;
+      if (r.top < top + 12 || r.bottom > innerHeight - 12) scrollBy({ top: r.bottom > innerHeight - 12 ? Math.min(r.bottom - innerHeight + 24, r.top - top - 16) : r.top - top - 16, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    else if (STEPS[step].end) scrollTo({ top:0 });
+  }
+  function hint(m){ $('h').textContent = m; $('h').hidden = false; }
+
+  $('board').addEventListener('click', function(e){
+    var b = e.target.closest('.c'); if (!b) return;
+    var st = STEPS[step], id = b.dataset.id;
+    if ((st.on || []).indexOf(id) >= 0) return advance(id);
+    if (st.end) return;
+    hint((st.no && st.no[id]) || (st.go ? 'Use the \u201c' + st.go + '\u201d button to go on.' : 'Not that one yet. Tap a glowing card.'));
+  });
+  $('go').addEventListener('click', function(){ advance(); });
+  function start(){ S = fresh(); step = 0; was = null; draw(); }
+  $('again').addEventListener('click', function(){ start(); $('t').focus({ preventScroll:true }); scrollTo({ top:0 }); });
+  start();
+})();
+</script>
+</body>
+</html>

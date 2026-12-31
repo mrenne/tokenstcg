@@ -67,6 +67,9 @@ function build(mode) {
   .goal{ display:inline-flex; align-items:center; gap:14px; margin-top:18px; padding:14px 22px; border-radius:16px;
     background:linear-gradient(120deg,#15233d,#101a2e); border:1px solid var(--accent);
     font-family:'Baloo 2',system-ui,sans-serif; font-weight:700; font-size:clamp(20px,3.2vw,28px); }
+  .trydemo{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:16px 0 0; color:var(--muted); }
+  .trydemo a{ display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; background:var(--accent); color:#06122a; font-weight:800; text-decoration:none; }
+  .trydemo a:focus-visible{ outline:3px solid var(--warm); outline-offset:3px; }
   .goal .pips{ display:flex; gap:5px; }
   .goal .pips i{ width:12px; height:12px; border-radius:50%; background:var(--gold-pip); display:block; }
   section{ margin-top:clamp(40px,6vw,72px); }
@@ -225,6 +228,7 @@ function build(mode) {
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li>${mode === 'site' ? '<a href="../">Home</a>' : 'Home'}</li><li><span aria-current="page">How to Play</span></li></ol></nav>
   <h1>How to Play</h1>
   <div class="goal">First to 15 <span class="pips"><i></i><i></i><i></i><i></i></span> Tokens wins</div>
+  ${mode === 'site' ? '<p class="trydemo"><a href="../demo/">Try a turn</a> New to Tokens? Play a three-minute guided demo first.</p>' : ''}
 </header>
 
 <section>

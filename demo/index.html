@@ -45,6 +45,7 @@
   .zones{ display:flex; flex-wrap:wrap; gap:10px; }
   .zone{ border:2px dashed #35406a; border-radius:14px; padding:8px 12px 12px; min-width:0; }
   .zone.grow{ flex:1 1 300px; }
+  .side:not(.opp) .zone:nth-child(5){ flex-basis:100%; }   /* the hand always gets its own row */
   .zone h4{ margin:0 0 8px; font:700 14px/1.2 'Manrope',sans-serif; color:var(--muted); }
   .cards{ display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; min-height:calc(var(--w) * 1.4); }
 
@@ -83,6 +84,7 @@
     .side:not(.opp) .zone:nth-child(3){ order:1; } .side:not(.opp) .zone:nth-child(5){ order:2; }
     .side{ padding:10px; } .track i{ width:9px; height:9px; gap:3px; } .zone{ padding:8px 10px 10px; } .cards{ gap:8px; }
   }
+  @media (max-width:350px){ :root{ --w:72px; } .side.opp{ --w:58px; } .track i{ width:7px; height:7px; } }
 </style>
 </head>
 <body>

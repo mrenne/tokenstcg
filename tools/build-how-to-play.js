@@ -38,6 +38,7 @@ function build(mode) {
   const back = mode === 'artifact' ? dataUri('assets/home-background.jpg', 'image/jpeg') : '../assets/home-background.jpg';
 
 
+  const faceDown = `<div class="backcard" style="background-image:url('${back}')"></div>`;
   const head = `<title>How to Play Tokens</title>
 <meta name="description" content="A picture-first guide to playing Tokens TCG: card anatomy, a turn, scoring, and combat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,6 +118,32 @@ function build(mode) {
   .tile p{ margin:0; color:var(--muted); font-size:14px; }
   .big{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:44px; line-height:1; }
   .turn{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  /* sample playmat */
+  .mat{ display:grid; grid-template-columns:repeat(12,1fr); gap:14px; padding:clamp(12px,2vw,20px); border-radius:24px; background:var(--panel); border:1px solid var(--rule); }
+  .zone{ border:2px dashed #3a4670; border-radius:16px; padding:14px 16px 16px; min-width:0; }
+  .zone h3{ margin:0; font:800 20px/1.2 'Baloo 2',sans-serif; color:var(--accent); }
+  .zone > p{ margin:2px 0 14px; color:var(--muted); font-size:14px; line-height:1.4; }
+  .z-sys{ grid-column:span 8; } .z-tool{ grid-column:span 4; }
+  .z-data{ grid-column:span 5; } .z-deck{ grid-column:span 2; } .z-disc{ grid-column:span 2; } .z-tok{ grid-column:span 3; }
+  .zcards{ --w:112px; display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; }
+  .z-sys .zcards{ justify-content:space-evenly; }
+  .z-tool .zcards, .z-deck .zcards, .z-disc .zcards, .z-tok .zcards{ justify-content:center; }
+  .mat .cardframe{ --w:inherit !important; }
+  .mat figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .mat figcaption{ font-size:13px; line-height:1.35; color:var(--muted); text-align:center; }
+  .mat figcaption b{ display:block; color:var(--text); font-size:14px; }
+  .mat .exertbox .backcard{ position:absolute; top:50%; left:50%; margin:calc(var(--w) * -0.7) 0 0 calc(var(--w) * -0.5); transform:rotate(90deg); }
+  .fan{ display:flex; }
+  .fan > * + *{ margin-left:calc(var(--w) * -0.68); }
+  .fan > .exertbox + .exertbox{ margin-left:calc(var(--w) * -1.05); }
+  .fan .backcard{ box-shadow:-3px 0 10px rgba(0,0,0,.55); }
+  .z-data .zcards{ --w:92px; }
+  .z-deck .zcards, .z-disc .zcards{ --w:92px; }
+  .flagdot{ position:absolute; right:-8px; top:42%; z-index:2; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#e5484d; border:2px solid #fff; color:#fff; font:800 17px/1 'Baloo 2',sans-serif; }
+  .d20{ width:104px; height:116px; display:grid; place-items:center; background:linear-gradient(160deg,#f0913f,#b85e17); clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+  .d20 span{ width:66px; height:60px; display:grid; place-items:center; padding-top:16px; background:rgba(0,0,0,.28); clip-path:polygon(50% 0,100% 100%,0 100%); font:800 28px/1 'Baloo 2',sans-serif; color:#fff; }
+  @media (max-width:980px){ .z-sys{ grid-column:span 12; } .z-tool{ grid-column:span 5; } .z-data{ grid-column:span 7; } .z-deck, .z-disc, .z-tok{ grid-column:span 4; } }
+  @media (max-width:640px){ .mat{ gap:10px; } .zone{ padding:12px; } .z-tool, .z-data, .z-tok{ grid-column:span 12; } .z-deck, .z-disc{ grid-column:span 6; } .mat .zcards{ --w:80px; gap:14px; } .z-sys .zcards{ justify-content:space-between; gap:8px; } .mat .z-sys figcaption{ max-width:80px; min-height:56px; } }
   .turnstep{ background:var(--panel); border:1px solid var(--rule); border-radius:18px; padding:18px; display:flex; gap:14px; align-items:flex-start; }
   .turnstep b{ display:block; font-size:17px; font-family:'Baloo 2',sans-serif; }
   .turnstep span{ color:var(--muted); font-size:14px; }
@@ -225,7 +252,45 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">4</div><h2>Take a turn</h2><span class="sub">in this order</span></div>
+  <div class="shead"><div class="step">4</div><h2>Your playmat</h2><span class="sub">a sample, partway through a game</span></div>
+  <div class="mat">
+    <div class="zone z-sys">
+      <h3>Systems</h3><p>Your AI. They Score and Audit.</p>
+      <div class="zcards">
+        <figure>${card('Classifier', 112)}<figcaption><b>Upright</b>ready to use</figcaption></figure>
+        <figure><div class="exertbox">${card('Neural Network', 112)}</div><figcaption><b>Sideways</b>used this turn</figcaption></figure>
+        <figure>${card('Supervised Learning', 112, '<i class="flagdot">1</i>')}<figcaption><b>1 Flag</b>marked with a counter</figcaption></figure>
+      </div>
+    </div>
+    <div class="zone z-tool">
+      <h3>Tools</h3><p>Stay out. Use each once a turn.</p>
+      <div class="zcards"><figure>${card('CPU', 112)}</figure></div>
+    </div>
+    <div class="zone z-data">
+      <h3>Data pile</h3><p>Face-down cards. Each one is 1 Data.</p>
+      <div class="zcards">
+        <figure><div class="fan">${faceDown.repeat(3)}</div><figcaption><b>3 upright</b>3 Data left to spend</figcaption></figure>
+        <figure><div class="fan">${`<div class="exertbox">${faceDown}</div>`.repeat(2)}</div><figcaption><b>2 sideways</b>2 Data spent this turn</figcaption></figure>
+      </div>
+    </div>
+    <div class="zone z-deck">
+      <h3>Deck</h3><p>Face-down. Draw here.</p>
+      <div class="zcards"><figure>${faceDown}</figure></div>
+    </div>
+    <div class="zone z-disc">
+      <h3>Discard pile</h3><p>Face-up. Used and knocked-out cards.</p>
+      <div class="zcards"><figure>${card('Bias in Data', 112)}</figure></div>
+    </div>
+    <div class="zone z-tok">
+      <h3>Token tracker</h3><p>Your score, on a d20 or paper.</p>
+      <div class="zcards"><figure><div class="d20" role="img" aria-label="A 20-sided die showing 6"><span>6</span></div><figcaption><b>6 Tokens</b>first to 15 wins</figcaption></figure></div>
+    </div>
+  </div>
+  <p class="caption" style="max-width:60ch;margin:18px auto 0">Your opponent lays out the same spaces across from you. Keep your hand secret. You don't need a printed mat: any table works.</p>
+</section>
+
+<section>
+  <div class="shead"><div class="step">5</div><h2>Take a turn</h2><span class="sub">in this order</span></div>
   <div class="turn">
     <div class="turnstep"><div class="badge">1</div><div><b>Reboot</b><span>Turn all your cards upright.</span></div></div>
     <div class="turnstep"><div class="badge">2</div><div><b>Draw</b><span>Take 1 card. The first player skips this on the very first turn.</span></div></div>
@@ -235,7 +300,7 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">5</div><h2>Score</h2></div>
+  <div class="shead"><div class="step">6</div><h2>Score</h2></div>
   <div class="duel">
     ${card('AI in Daily Life', 200)}
     <div class="vs"><div class="arrowrow"><svg width="86" height="26" viewBox="0 0 86 26" aria-hidden="true"><path d="M2 13h70" stroke="#5ec8ff" stroke-width="3" fill="none"/><path d="M72 5l12 8-12 8z" fill="#5ec8ff"/></svg></div><div>turn it sideways</div></div>
@@ -245,7 +310,7 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">6</div><h2>Fight: Audit</h2><span class="sub">you can only Audit a card that is already sideways</span></div>
+  <div class="shead"><div class="step">7</div><h2>Fight: Audit</h2><span class="sub">you can only Audit a card that is already sideways</span></div>
   <div class="duel">
     <div class="kw">${card('Neural Network', 220)}<div class="flagchip ok">takes 1 Flag · survives</div></div>
     <div class="vs">
@@ -262,7 +327,7 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">7</div><h2>Words on some cards</h2></div>
+  <div class="shead"><div class="step">8</div><h2>Words on some cards</h2></div>
   <div class="row">
     <div class="tile"><div class="kw">${card('Viral App', 170)}<div class="kwname">Fast-Tracked</div><div class="kwtext">Can act the turn you deploy it.</div></div></div>
     <div class="tile"><div class="kw">${card('Safety Lab', 170)}<div class="kwname">Highly Trusted</div><div class="kwtext">Cards with lower Trust can't Audit it.</div></div></div>
@@ -279,7 +344,7 @@ function build(mode) {
 </section>
 
 <section>
-  <div class="shead"><div class="step">8</div><h2>Easy to miss</h2></div>
+  <div class="shead"><div class="step">9</div><h2>Easy to miss</h2></div>
   <div class="taxladder">
     <div class="taxstep"><div class="which">1ST SYSTEM</div>${card('Chatbot', 96)}<div class="taxchip">+0</div></div>
     <div class="taxstep"><div class="which">2ND</div>${card('Classifier', 96)}<div class="taxchip">+0</div></div>
